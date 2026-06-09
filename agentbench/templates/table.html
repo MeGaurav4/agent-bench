@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AgentBench — Data Table</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="bench-header"><h1>Task: Data Extraction</h1><p>Extract all employees with role containing <span class="task-hint" id="expected-role">Engineer</span> from the table below.</p></div>
+<div class="task-card">
+<table id="employees-table">
+<thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Salary</th></tr></thead>
+<tbody id="table-body"></tbody>
+</table>
+</div>
+<script>
+const employees=[{id:1,name:'Alice Chen',dept:'Engineering',role:'Senior Engineer',salary:'$120,000'},{id:2,name:'Bob Martinez',dept:'Marketing',role:'Marketing Manager',salary:'$95,000'},{id:3,name:'Carol Singh',dept:'Engineering',role:'Software Engineer',salary:'$105,000'},{id:4,name:'David Kim',dept:'Sales',role:'Sales Rep',salary:'$80,000'},{id:5,name:'Eve Johnson',dept:'Engineering',role:'ML Engineer',salary:'$130,000'},{id:6,name:'Frank Lee',dept:'HR',role:'HR Coordinator',salary:'$70,000'},{id:7,name:'Grace Patel',dept:'Engineering',role:'DevOps Engineer',salary:'$115,000'},{id:8,name:'Henry Brown',dept:'Finance',role:'Analyst',salary:'$85,000'}];
+const tbody=document.getElementById('table-body');employees.forEach(e=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${e.role}</td><td>${e.salary}</td>`;tbody.appendChild(tr);});
+const url=new URL(window.location);const role=url.searchParams.get('role');if(role)document.getElementById('expected-role').textContent=role;
+</script>
+</body></html>

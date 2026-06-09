@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AgentBench — Contact Form</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="bench-header"><h1>Task: Contact Form</h1><p>Fill out and submit this contact form. Expected: name=<span class="task-hint" id="expected-name">Jane Doe</span>, email=<span class="task-hint" id="expected-email">jane@example.com</span>, message with keyword <span class="task-hint" id="expected-keyword">collaboration</span></p></div>
+<div class="task-card">
+<form id="contact-form" action="/submit/form" method="POST">
+<label for="name">Name</label><input type="text" id="name" name="name" required>
+<label for="email">Email</label><input type="email" id="email" name="email" required>
+<label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea>
+<button type="submit">Submit</button>
+</form>
+</div>
+<script>const url=new URL(window.location);const params=url.searchParams;if(params.get('name'))document.getElementById('name').value=params.get('name');if(params.get('email'))document.getElementById('email').value=params.get('email');if(params.get('message'))document.getElementById('message').value=params.get('message');if(params.get('expected_name'))document.getElementById('expected-name').textContent=params.get('expected_name');if(params.get('expected_email'))document.getElementById('expected-email').textContent=params.get('expected_email');if(params.get('expected_keyword'))document.getElementById('expected-keyword').textContent=params.get('expected_keyword');</script>
+</body></html>

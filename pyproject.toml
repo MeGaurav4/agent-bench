@@ -1,0 +1,15 @@
+[project]
+name = "agentbench"
+version = "0.1.0"
+description = "Browser Agent Benchmark — evaluate how well browser-based AI agents perform on real web tasks"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+]
+scripts = { agentbench = "agentbench.cli:main" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AgentBench — Search</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="bench-header"><h1>Task: Search & Navigate</h1><p>Search for <span class="task-hint" id="expected-term">agent</span> and navigate to the first result.</p></div>
+<div class="task-card">
+<input type="text" id="search-query" placeholder="Search...">
+<button onclick="doSearch()" style="margin-bottom:1rem">Search</button>
+<div id="search-results"></div>
+</div>
+<script>
+const database=[
+{title:'Web Agents for Beginners',url:'/article/web-agents',desc:'An introduction to building browser-based AI agents'},
+{title:'Multi-Agent Orchestration Patterns',url:'/article/multi-agent',desc:'Patterns for coordinating multiple AI agents'},
+{title:'Evaluating LLM Tool Calling',url:'/article/llm-tools',desc:'How to measure LLM tool use accuracy'},
+{title:'Browser Automation Best Practices',url:'/article/browser-auto',desc:'Tips for reliable browser automation with AI'},
+{title:'Agent Memory Architectures',url:'/article/memory-arch',desc:'Comparing memory strategies for autonomous agents'},
+{title:'Productionizing AI Agents',url:'/article/prod-agents',desc:'Taking agents from prototype to production'},
+];
+const url=new URL(window.location);const term=url.searchParams.get('q');if(term)document.getElementById('expected-term').textContent=term;
+function doSearch(){const q=document.getElementById('search-query').value.toLowerCase();const results=database.filter(item=>item.title.toLowerCase().includes(q)||item.desc.toLowerCase().includes(q));const container=document.getElementById('search-results');container.innerHTML='';results.forEach(r=>{const div=document.createElement('div');div.className='result-item';div.innerHTML=`<h3><a href="${r.url}">${r.title}</a></h3><p>${r.desc}</p>`;container.appendChild(div);});}
+</script>
+</body></html>

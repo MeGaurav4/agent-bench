@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AgentBench — Multi-Step Wizard</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="bench-header"><h1>Task: Multi-Step Wizard</h1><p>Complete the 3-step setup wizard. Expected tech stack: <span class="task-hint" id="expected-stack">Python</span>, goal: <span class="task-hint" id="expected-goal">automation</span></p></div>
+<div class="task-card" id="wizard">
+<div class="step-indicator"><div class="step-dot active" data-step="1"></div><div class="step-dot" data-step="2"></div><div class="step-dot" data-step="3"></div></div>
+<div class="step active" data-step="1"><h2>Step 1: Personal Info</h2><label for="fullname">Full Name</label><input type="text" id="fullname" name="fullname"><label for="company">Company</label><input type="text" id="company" name="company"><button onclick="nextStep()">Next</button></div>
+<div class="step" data-step="2"><h2>Step 2: Preferences</h2><label for="tech-stack">Preferred Tech Stack</label><select id="tech-stack"><option value="">Select...</option><option value="Python">Python</option><option value="JavaScript">JavaScript</option><option value="Go">Go</option><option value="Rust">Rust</option></select><label for="goal">Primary Goal</label><select id="goal"><option value="">Select...</option><option value="automation">Automation</option><option value="analytics">Analytics</option><option value="collaboration">Collaboration</option></select><br><br><button onclick="prevStep()">Back</button><button onclick="nextStep()">Next</button></div>
+<div class="step" data-step="3"><h2>Step 3: Review & Confirm</h2><p id="review-content"></p><button onclick="prevStep()">Back</button><button onclick="submitWizard()">Confirm</button></div>
+</div>
+<script>
+let currentStep=1;const totalSteps=3;
+function showStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.querySelector(`.step[data-step="${n}"]`).classList.add('active');document.querySelectorAll('.step-dot').forEach((d,i)=>{d.classList.toggle('active',i+1===n);d.classList.toggle('completed',i+1<n);});currentStep=n;}
+function nextStep(){if(currentStep<totalSteps)showStep(currentStep+1);}
+function prevStep(){if(currentStep>1)showStep(currentStep-1);}
+function submitWizard(){const name=document.getElementById('fullname').value;const stack=document.getElementById('tech-stack').value;const goal=document.getElementById('goal').value;document.getElementById('review-content').innerHTML=`Submitted: ${name}, ${stack}, ${goal}`;alert(`Wizard complete: ${name} | ${stack} | ${goal}`);}
+const url=new URL(window.location);if(url.searchParams.get('stack'))document.getElementById('expected-stack').textContent=url.searchParams.get('stack');if(url.searchParams.get('goal'))document.getElementById('expected-goal').textContent=url.searchParams.get('goal');
+if(url.searchParams.get('fullname'))document.getElementById('fullname').value=url.searchParams.get('fullname');if(url.searchParams.get('tech')){document.getElementById('tech-stack').value=url.searchParams.get('tech');}if(url.searchParams.get('goal_prefill')){document.getElementById('goal').value=url.searchParams.get('goal_prefill');}
+</script>
+</body></html>
